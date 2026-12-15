@@ -1,6 +1,6 @@
 # portfolio
 
-Personal portfolio site for Wardana Dwi Mulia — a single-page React app with
+Personal portfolio site — a single-page React app with
 hero, about, experience, projects, skills, and contact sections, plus a
 downloadable resume.
 
