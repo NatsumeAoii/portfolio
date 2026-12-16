@@ -127,6 +127,7 @@ export interface Translation {
     };
     footer: {
         lastUpdated: string;
+        lastUpdatedDate: string;
     };
     a11y: {
         toggleTheme: string;
@@ -191,5 +192,4 @@ export const shared = {
     email: 'wardana.dwi.mulia@gmail.com',
     githubHandle: 'NatsumeAoii',
     linkedinHandle: 'wardana-dwi-mulia',
-    lastUpdated: 'November 2026',
 } as const;

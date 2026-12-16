@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import App from '../App';
 import { Hero } from '../components/Hero';
@@ -38,13 +38,39 @@ describe('portfolio smoke tests', () => {
         expect(screen.getByRole('heading', { name: /^contact$/i })).toBeInTheDocument();
     });
 
-    it('renders the index rail with section links', () => {
+    it('renders the index rail in section order', () => {
         renderApp();
-        expect(screen.getByRole('link', { name: /profile/i })).toBeInTheDocument();
-        expect(screen.getByRole('link', { name: /work/i })).toBeInTheDocument();
-        expect(screen.getByRole('link', { name: /experience/i })).toBeInTheDocument();
-        expect(screen.getByRole('link', { name: /capabilities/i })).toBeInTheDocument();
-        expect(screen.getByRole('link', { name: /contact/i })).toBeInTheDocument();
+        const nav = screen.getByRole('navigation', { name: /sections/i });
+        const labels = within(nav)
+            .getAllByRole('link')
+            .map((link) => link.textContent?.replace(/\d+/g, '').trim());
+
+        expect(labels).toEqual([
+            'Profile',
+            'Experience',
+            'Capabilities',
+            'Work',
+            'Contact',
+        ]);
+    });
+
+    it('orders sections from profile through contact', () => {
+        renderApp();
+
+        const ids = Array.from(
+            document.querySelectorAll('main section.ledger-section'),
+        ).map((section) => section.id);
+        expect(ids).toEqual([
+            'about',
+            'experience',
+            'skills',
+            'projects',
+            'contact',
+        ]);
+
+        expect(document.querySelector('#experience .index')).toHaveTextContent('02');
+        expect(document.querySelector('#skills .index')).toHaveTextContent('03');
+        expect(document.querySelector('#projects .index')).toHaveTextContent('04');
     });
 
     it('renders the skip-to-content link', () => {

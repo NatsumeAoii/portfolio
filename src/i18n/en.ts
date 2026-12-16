@@ -5,7 +5,7 @@ export const en: Translation = {
     meta: {
         title: 'Wardana Dwi Mulia | Portfolio',
         description:
-            'Portfolio of Wardana Dwi Mulia, an Informatics Engineering graduate working in IT support, quality assurance, manual testing, and data management. See selected work, experience, and capabilities.',
+            'Portfolio of Wardana Dwi Mulia, an Informatics Engineering graduate working in IT support, quality assurance, manual testing, and data management. See experience, capabilities, and selected work.',
     },
     nav: {
         about: 'Profile',
@@ -330,6 +330,7 @@ export const en: Translation = {
     },
     footer: {
         lastUpdated: 'Last updated',
+        lastUpdatedDate: 'December 2026',
     },
     a11y: {
         toggleTheme: 'Toggle color theme',

@@ -1,7 +1,7 @@
 # portfolio
 
 Personal portfolio site — a single-page React app with
-hero, about, experience, projects, skills, and contact sections, plus a
+hero, about, experience, skills, projects, and contact sections, plus a
 downloadable resume.
 
 Live at <https://natsumeaoii.github.io/portfolio/> (GitHub Pages project site

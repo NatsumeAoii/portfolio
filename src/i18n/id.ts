@@ -5,7 +5,7 @@ export const id: Translation = {
     meta: {
         title: 'Wardana Dwi Mulia | Portofolio',
         description:
-            'Portofolio Wardana Dwi Mulia, lulusan Teknik Informatika yang bekerja di bidang IT support, quality assurance, pengujian manual, dan manajemen data. Lihat karya pilihan, pengalaman, dan kemampuannya.',
+            'Portofolio Wardana Dwi Mulia, lulusan Teknik Informatika yang bekerja di bidang IT support, quality assurance, pengujian manual, dan manajemen data. Lihat pengalaman, kemampuan, dan karya pilihannya.',
     },
     nav: {
         about: 'Profil',
@@ -330,6 +330,7 @@ export const id: Translation = {
     },
     footer: {
         lastUpdated: 'Terakhir diperbarui',
+        lastUpdatedDate: 'Desember 2026',
     },
     a11y: {
         toggleTheme: 'Ganti tema warna',

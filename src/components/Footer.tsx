@@ -13,7 +13,7 @@ export function Footer() {
                     &copy; {YEAR} {shared.name}
                 </p>
                 <p>
-                    {t.footer.lastUpdated}: {shared.lastUpdated}
+                    {t.footer.lastUpdated}: {t.footer.lastUpdatedDate}
                 </p>
             </div>
 

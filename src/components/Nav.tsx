@@ -19,9 +19,9 @@ export function Nav() {
 
     const navLinks = [
         { href: `${import.meta.env.BASE_URL}#about`, label: t.nav.about, section: 'about' },
-        { href: `${import.meta.env.BASE_URL}#projects`, label: t.nav.projects, section: 'projects' },
         { href: `${import.meta.env.BASE_URL}#experience`, label: t.nav.experience, section: 'experience' },
         { href: `${import.meta.env.BASE_URL}#skills`, label: t.nav.skills, section: 'skills' },
+        { href: `${import.meta.env.BASE_URL}#projects`, label: t.nav.projects, section: 'projects' },
         { href: `${import.meta.env.BASE_URL}#contact`, label: t.nav.contact, section: 'contact' },
     ];
 

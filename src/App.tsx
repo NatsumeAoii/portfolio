@@ -18,9 +18,9 @@ function PortfolioPage() {
         <>
             <Hero />
             <About />
-            <Projects />
             <Experience />
             <Skills />
+            <Projects />
             <Contact />
         </>
     );
