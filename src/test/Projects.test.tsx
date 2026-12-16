@@ -67,6 +67,40 @@ describe('project filtering', () => {
         });
     });
 
+    it('reports the number of rows currently shown', () => {
+        renderProjects();
+        expect(screen.getByRole('status')).toHaveTextContent(
+            'Showing 4 of 11 projects',
+        );
+    });
+
+    it('keeps one clear action when the filters produce no matches', () => {
+        renderProjects();
+        openFilters();
+        fireEvent.click(screen.getByRole('button', { name: 'Lua' }));
+        fireEvent.click(screen.getByRole('button', { name: 'TypeScript' }));
+
+        expect(screen.getByText(/no projects match/i)).toBeInTheDocument();
+        expect(screen.getAllByText(/clear filters/i)).toHaveLength(1);
+    });
+
+    it('returns focus to the filter toggle after clearing filters', async () => {
+        renderProjects();
+        openFilters();
+        fireEvent.click(screen.getByRole('button', { name: 'Lua' }));
+
+        await waitFor(() => {
+            expect(screen.getByText(/clear filters/i)).toBeInTheDocument();
+        });
+        fireEvent.click(screen.getByText(/clear filters/i));
+
+        await waitFor(() => {
+            expect(
+                screen.getByRole('button', { name: /filter by tag/i }),
+            ).toHaveFocus();
+        });
+    });
+
     it('clears filters when the hash moves to another section', async () => {
         renderProjects();
         openFilters();

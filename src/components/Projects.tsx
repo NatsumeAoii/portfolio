@@ -122,6 +122,8 @@ export function Projects() {
     const { t } = useSettings();
     const p = t.projects;
     const listRef = useRef<HTMLOListElement>(null);
+    const filterButtonRef = useRef<HTMLButtonElement>(null);
+    const focusFilterOnClearRef = useRef(false);
 
     // Collect all unique tags across projects.
     const allTags = useMemo(() => {
@@ -205,9 +207,18 @@ export function Projects() {
     }, []);
 
     const clearFilters = useCallback(() => {
+        focusFilterOnClearRef.current = true;
         setActiveTags([]);
         setVisibleCount(INITIAL_COUNT);
     }, []);
+
+    // The clear buttons disappear when filters are reset; keep keyboard focus
+    // on the filter disclosure instead of dropping it to the body.
+    useEffect(() => {
+        if (!focusFilterOnClearRef.current) return;
+        focusFilterOnClearRef.current = false;
+        filterButtonRef.current?.focus();
+    }, [activeTags]);
 
     const handleLoadMore = useCallback(() => {
         const prevCount = visibleCount;
@@ -226,6 +237,7 @@ export function Projects() {
         <Section id="projects" title={p.title}>
             <div className="filter-disclosure">
                 <button
+                    ref={filterButtonRef}
                     type="button"
                     className="filter-summary"
                     aria-expanded={filtersOpen}
@@ -265,8 +277,10 @@ export function Projects() {
             </div>
 
             <div className="filter-status">
-                <span>{p.showingCount(filteredItems.length, p.items.length)}</span>
-                {activeTags.length > 0 && (
+                <span role="status" aria-atomic="true">
+                    {p.showingCount(visibleProjects.length, p.items.length)}
+                </span>
+                {activeTags.length > 0 && filteredItems.length > 0 && (
                     <button type="button" onClick={clearFilters} className="filter-clear">
                         {p.clearFilters}
                     </button>
@@ -282,7 +296,7 @@ export function Projects() {
                 </div>
             ) : (
                 <>
-                    <ol className="work-list" ref={listRef} aria-live="polite">
+                    <ol className="work-list" ref={listRef}>
                         {visibleProjects.map((project, index) => (
                             <ProjectRow
                                 key={project.key}

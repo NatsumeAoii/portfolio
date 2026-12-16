@@ -584,13 +584,13 @@ button {
 .filter-panel {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 8px;
+  gap: 8px;
   padding: 2px 0 16px;
 }
 
 .filter-chip {
   min-height: 44px;
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--color-line-strong);
   background: transparent;
   padding: 0 10px;
   font-family: var(--font-mono);
@@ -626,7 +626,8 @@ button {
   color: var(--color-muted);
 }
 
-.filter-clear {
+.filter-clear,
+.form-reset {
   min-height: 44px;
   padding: 0;
   border: 0;
@@ -641,7 +642,8 @@ button {
   cursor: pointer;
 }
 
-.filter-clear:hover {
+.filter-clear:hover,
+.form-reset:hover {
   color: var(--color-ink);
 }
 
@@ -1159,7 +1161,7 @@ button {
   background: transparent;
   padding: 9px 0;
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.4;
   color: var(--color-ink);
   transition: border-color 0.16s ease;
@@ -1237,6 +1239,10 @@ button {
   margin-top: 8px;
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.form-success-actions {
+  margin-top: 4px;
 }
 
 .form-error {
@@ -1415,6 +1421,12 @@ button {
 
   .contact-grid {
     grid-template-columns: 1fr;
+  }
+
+  /* The floating button overlaps the full-width content below this width,
+     including the form fields and row chevrons. The footer keeps a link. */
+  .back-to-top {
+    display: none;
   }
 }
 

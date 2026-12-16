@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import { Contact } from '../components/Contact';
 import { SettingsProvider } from '../context/settings';
@@ -74,6 +74,30 @@ describe('contact form', () => {
         expect(emailError).toBeTruthy();
     });
 
+    it('clears an error as soon as a previously invalid field becomes valid', () => {
+        renderContact();
+        const nameInput = screen.getByLabelText(/name/i);
+        fireEvent.blur(nameInput);
+        expect(screen.getByRole('alert')).toHaveTextContent(/required/i);
+
+        fireEvent.change(nameInput, { target: { value: 'Test User' } });
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    });
+
+    it('offers a way to start another message after submitting', () => {
+        vi.spyOn(HTMLElement.prototype, 'click').mockImplementation(() => {});
+
+        renderContact();
+        fillValidDraft();
+        submit();
+
+        fireEvent.click(screen.getByRole('button', { name: /send another message/i }));
+
+        const nameInput = screen.getByLabelText(/name/i);
+        expect(nameInput).toHaveValue('');
+        expect(nameInput).toHaveFocus();
+    });
+
     it('sends the draft through a mailto link on valid submit', () => {
         const opened: string[] = [];
         vi.spyOn(HTMLElement.prototype, 'click').mockImplementation(function (this: HTMLElement) {
@@ -90,7 +114,16 @@ describe('contact form', () => {
         expect(opened[0]).toContain(
             encodeURIComponent('This is a test message with enough length.'),
         );
-        expect(screen.getByText(/opening your email|membuka klien email/i)).toBeInTheDocument();
+        expect(
+            screen.getByText(/email client should now be open|aplikasi email anda seharusnya/i),
+        ).toBeInTheDocument();
+        const fallback = within(screen.getByRole('status')).getByRole('link', {
+            name: 'wardana.dwi.mulia@gmail.com',
+        });
+        expect(fallback).toHaveAttribute(
+            'href',
+            expect.stringContaining(encodeURIComponent('Hello')),
+        );
     });
 
     it('shows the manual fallback and keeps the draft when mailto fails', () => {
@@ -110,7 +143,7 @@ describe('contact form', () => {
             'This is a test message with enough length.',
         );
         expect(
-            screen.queryByText(/opening your email|membuka klien email/i),
+            screen.queryByText(/email client should now be open|aplikasi email anda seharusnya/i),
         ).not.toBeInTheDocument();
     });
 });

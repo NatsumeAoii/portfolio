@@ -114,6 +114,7 @@ export interface Translation {
         formSubmit: string;
         formSuccess: string;
         formError: string;
+        formAgain: string;
         errorRequired: string;
         errorMinLength: (min: number) => string;
         errorMaxLength: (max: number) => string;

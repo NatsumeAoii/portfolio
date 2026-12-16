@@ -38,7 +38,10 @@ export class ErrorBoundary extends Component<Props, State> {
         if (this.state.hasError) {
             const { fallback } = this.props;
             return (
-                <div className="flex min-h-svh flex-col items-center justify-center gap-4 px-6 text-center">
+                <div
+                    role="alert"
+                    className="flex min-h-svh flex-col items-center justify-center gap-4 px-6 text-center"
+                >
                     <h1 className="font-display text-2xl font-bold text-heading">
                         {fallback.title}
                     </h1>

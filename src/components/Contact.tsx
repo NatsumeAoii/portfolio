@@ -81,7 +81,8 @@ export function Contact() {
     const [errors, setErrors] = useState<FieldErrors>({});
     const [submitState, setSubmitState] = useState<SubmitState>('idle');
     const formRef = useRef<HTMLFormElement>(null);
-    const resetTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+    const successRef = useRef<HTMLDivElement>(null);
+    const focusNameRef = useRef(false);
     const nameRef = useRef<HTMLInputElement>(null);
     const emailRef = useRef<HTMLInputElement>(null);
     const subjectRef = useRef<HTMLInputElement>(null);
@@ -102,8 +103,16 @@ export function Contact() {
         [],
     );
 
-    // Clear reset timer on unmount.
-    useEffect(() => () => clearTimeout(resetTimerRef.current), []);
+    // Move focus to the confirmation so keyboard users are not dropped on the
+    // body when the form unmounts, and back to the first field on reset.
+    useEffect(() => {
+        if (submitState === 'success') {
+            successRef.current?.focus();
+        } else if (focusNameRef.current) {
+            focusNameRef.current = false;
+            nameRef.current?.focus();
+        }
+    }, [submitState]);
 
     // Validate only the field that lost focus, so untouched fields do not
     // show errors before the user has had a chance to fill them.
@@ -111,6 +120,34 @@ export function Contact() {
         (field: keyof FieldErrors) => {
             const fieldErrors = validate(name, email, subject, message, c);
             setErrors((prev) => {
+                const next = { ...prev };
+                if (fieldErrors[field]) next[field] = fieldErrors[field];
+                else delete next[field];
+                return next;
+            });
+        },
+        [name, email, subject, message, c],
+    );
+
+    // Once a field has shown an error, re-check it while the user types so
+    // the message clears as soon as the value becomes valid.
+    const updateField = useCallback(
+        (
+            field: keyof FieldErrors,
+            value: string,
+            setValue: (next: string) => void,
+        ) => {
+            setValue(value);
+            setSubmitState((state) => (state === 'error' ? 'idle' : state));
+            setErrors((prev) => {
+                if (!prev[field]) return prev;
+                const fieldErrors = validate(
+                    field === 'name' ? value : name,
+                    field === 'email' ? value : email,
+                    field === 'subject' ? value : subject,
+                    field === 'message' ? value : message,
+                    c,
+                );
                 const next = { ...prev };
                 if (fieldErrors[field]) next[field] = fieldErrors[field];
                 else delete next[field];
@@ -146,21 +183,23 @@ export function Contact() {
                 return;
             }
 
-            // Clear any pending reset timer from a previous rapid re-submit.
-            clearTimeout(resetTimerRef.current);
-
+            // Mailto gives no delivery signal, so keep the draft (and the
+            // confirmation) until the user explicitly starts another message.
             setSubmitState('success');
-            resetTimerRef.current = setTimeout(() => {
-                setSubmitState('idle');
-                setName('');
-                setEmail('');
-                setSubject('');
-                setMessage('');
-                setErrors({});
-            }, 5000);
         },
         [name, email, subject, message, honeypot, c, fieldRefs, mailtoHref],
     );
+
+    const handleWriteAnother = useCallback(() => {
+        focusNameRef.current = true;
+        setName('');
+        setEmail('');
+        setSubject('');
+        setMessage('');
+        setHoneypot('');
+        setErrors({});
+        setSubmitState('idle');
+    }, []);
 
     const channels = [
         {
@@ -208,10 +247,24 @@ export function Contact() {
                 </div>
 
                 {submitState === 'success' ? (
-                    <div className="form-success" role="status">
+                    <div
+                        ref={successRef}
+                        className="form-success"
+                        role="status"
+                        tabIndex={-1}
+                    >
                         <div>
                             <p>{c.formSuccess}</p>
-                            <a href={shared.links.email}>{shared.email}</a>
+                            <a href={mailtoHref}>{shared.email}</a>
+                            <div className="form-success-actions">
+                                <button
+                                    type="button"
+                                    className="form-reset"
+                                    onClick={handleWriteAnother}
+                                >
+                                    {c.formAgain}
+                                </button>
+                            </div>
                         </div>
                     </div>
                 ) : (
@@ -239,7 +292,9 @@ export function Contact() {
                                 type="text"
                                 autoComplete="name"
                                 value={name}
-                                onChange={(e) => setName(e.target.value)}
+                                onChange={(e) =>
+                                    updateField('name', e.target.value, setName)
+                                }
                                 onBlur={() => handleBlur('name')}
                                 required
                                 aria-required="true"
@@ -261,7 +316,9 @@ export function Contact() {
                                 type="email"
                                 autoComplete="email"
                                 value={email}
-                                onChange={(e) => setEmail(e.target.value)}
+                                onChange={(e) =>
+                                    updateField('email', e.target.value, setEmail)
+                                }
                                 onBlur={() => handleBlur('email')}
                                 required
                                 aria-required="true"
@@ -282,7 +339,9 @@ export function Contact() {
                                 id="contact-subject"
                                 type="text"
                                 value={subject}
-                                onChange={(e) => setSubject(e.target.value)}
+                                onChange={(e) =>
+                                    updateField('subject', e.target.value, setSubject)
+                                }
                                 onBlur={() => handleBlur('subject')}
                                 required
                                 aria-required="true"
@@ -303,7 +362,9 @@ export function Contact() {
                                 id="contact-message"
                                 rows={4}
                                 value={message}
-                                onChange={(e) => setMessage(e.target.value)}
+                                onChange={(e) =>
+                                    updateField('message', e.target.value, setMessage)
+                                }
                                 onBlur={() => handleBlur('message')}
                                 required
                                 aria-required="true"
