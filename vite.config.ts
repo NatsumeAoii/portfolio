@@ -39,7 +39,7 @@ function inlineCss(): Plugin {
 export default defineConfig({
     plugins: [react(), tailwindcss(), inlineCss()],
     // Project site: deployed to the repo Pages subpath, not the user-site root.
-    base: '/portfolio/',
+    base: '/',
     build: {
         rollupOptions: {
             output: {
