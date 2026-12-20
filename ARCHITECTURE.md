@@ -3,7 +3,7 @@
 ## Runtime model
 - Static single-page application built with Vite.
 - React renders into `#root` from `src/main.tsx`.
-- Deployed as a GitHub Pages project site under `/portfolio/`.
+- Vite `base` is currently set to `/` in `vite.config.ts` (changed by `f5896ba`). Note: some static metadata files still reference `/portfolio/` paths; keep them in sync when changing base/deployment target.
 
 ## Startup flow
 1. `index.html` sets initial `data-theme` / `lang` / `data-initial-*` attributes before app mount.
@@ -26,3 +26,5 @@
 ## Testing
 - Vitest + jsdom (`vite.config.ts` test config).
 - Tests live in `src/test/` and cover rendering, controls, contact behavior, project filtering, redirect parsing, and accessibility-related behaviors.
+
+

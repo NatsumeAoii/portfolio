@@ -24,3 +24,4 @@ and this project follows Semantic Versioning where version tags are used.
 - Moved portfolio to project-site base path `/portfolio/`.
 - Reordered sections to Profile, Experience, Capabilities, Work, Contact. (`5c82989`)
 - Improved contact form UX (live validation, focus handling, clearer status/recovery behavior). (`86eb0bc`)
+

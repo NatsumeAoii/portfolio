@@ -7,7 +7,7 @@ Personal portfolio site for Wardana Dwi Mulia. It is a single-page React app wit
 
 ## What this project is
 
-This repository builds a static portfolio site and deploys it to GitHub Pages under the `/portfolio/` base path. The app renders one main portfolio page and a 404 view for unknown paths. Initial theme/locale are set before React mounts to reduce flash of incorrect theme/language.
+This repository builds a static portfolio site and deploys it to GitHub Pages at the site root (`base: '/'` in `vite.config.ts`). The app renders one main portfolio page and a 404 view for unknown paths. Initial theme/locale are set before React mounts to reduce flash of incorrect theme/language.
 
 ## Tech stack
 
@@ -25,7 +25,7 @@ npm install
 npm run dev
 ```
 
-Then open `http://localhost:5173/portfolio/` (the Vite base is `/portfolio/`, not `/`).
+Then open `http://localhost:5173/` (the Vite base is `/`, not `/`).
 
 ## Scripts
 
@@ -41,7 +41,7 @@ Then open `http://localhost:5173/portfolio/` (the Vite base is `/portfolio/`, no
 ## Configuration
 
 - No `.env` file or runtime environment variables are required by the checked-in code.
-- Vite base path is hard-coded to `/portfolio/` in `vite.config.ts`.
+- Vite base path is set to `/` in `vite.config.ts`.
 - Theme and locale are persisted in `localStorage` keys `portfolio-theme` and `portfolio-locale` (client-side only).
 - The contact form opens a `mailto:` link to the configured email address; it does not submit to a backend.
 
@@ -64,7 +64,7 @@ Then open `http://localhost:5173/portfolio/` (the Vite base is `/portfolio/`, no
 │   ├── pages/NotFound.tsx         # 404 view
 │   └── test/                      # Vitest + Testing Library tests
 ├── index.html                     # HTML shell, metadata, initial theme/locale script
-├── vite.config.ts                 # Vite/Vitest config, /portfolio/ base, CSS inlining
+├── vite.config.ts                 # Vite/Vitest config, root base (`/`), CSS inlining
 └── package.json
 ```
 
@@ -99,7 +99,7 @@ Repository setting required outside this codebase: GitHub Pages must be configur
 <details>
 <summary><strong>The dev server loads but the page is blank or assets 404?</strong></summary>
 
-Check the URL path. This app is configured with `base: '/portfolio/'`, so the dev server is expected at `http://localhost:5173/portfolio/` (not `/`).
+Check the URL path. This app is configured with `base: '/'`, so the dev server is expected at `http://localhost:5173/`. If this changes again, keep `vite.config.ts`, `public/404.html`, and static metadata URLs in sync.
 
 </details>
 
@@ -167,3 +167,4 @@ See [SECURITY.md](./SECURITY.md).
 ## License
 
 MIT. See [LICENSE](./LICENSE).
+

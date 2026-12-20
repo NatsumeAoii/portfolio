@@ -11,9 +11,9 @@ npm install
 npm run dev
 ```
 
-Open: `http://localhost:5173/portfolio/`
+Open: `http://localhost:5173/`
 
-> The app uses Vite `base: '/portfolio/'`, so the root path `/` is not the app URL in dev.
+> The app uses Vite `base: '/'`, so the root path `/` is not the app URL in dev.
 
 ## Production build
 
@@ -32,3 +32,4 @@ npm test
 ## Notes
 - No `.env` file is required.
 - Content is edited in `src/i18n/en.ts` and `src/i18n/id.ts`.
+

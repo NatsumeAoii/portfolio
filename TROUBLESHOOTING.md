@@ -1,8 +1,8 @@
 ﻿# Troubleshooting (githubportfolio-v1)
 
 ## `npm run dev` works but opening `http://localhost:5173/` looks wrong
-**Cause:** Vite `base` is `/portfolio/`.
-**Fix:** Open `http://localhost:5173/portfolio/`.
+**Cause:** Vite `base` is `/`.
+**Fix:** Open `http://localhost:5173/`.
 
 ## Build fails in CI or locally on type/lint/test
 **Checks (same order as CI):**
@@ -24,4 +24,5 @@ See `.github/workflows/deploy.yml` for the exact pipeline.
 
 ## GitHub Pages shows 404 for a route refresh
 **Cause:** Base-path/redirect mismatch.
-**Fix:** Confirm `vite.config.ts` base, `public/404.html` redirect target (`/portfolio/?redirect=...`), and Pages deployment source (`gh-pages` branch).
+**Fix:** Confirm `vite.config.ts` base, `public/404.html` redirect target (`/?redirect=...`), and Pages deployment source (`gh-pages` branch).
+
